@@ -12,8 +12,25 @@ spec:
       labels:
         app: maintenance-page
     spec:
+      # Required by the namespace's "restricted" pod security standard.
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: maintenance-page
-        image:  ministryofjustice/cloud-platform-maintenance-page:1.0.2
+        # After a new image is pushed: kubectl rollout restart deployment/maintenance-page
+        image:  754256621582.dkr.ecr.eu-west-2.amazonaws.com/hmpps-community-payback-devs/hmpps-community-payback-maintenance:latest
         ports:
         - containerPort: 8080
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            cpu: 500m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]

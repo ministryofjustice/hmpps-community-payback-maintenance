@@ -1,5 +1,23 @@
 # Application Maintenance Page
 
+## Community Payback
+
+A fork of [cloud-platform-maintenance-page](https://github.com/ministryofjustice/cloud-platform-maintenance-page) for the Community Payback UIs. It is kept close to upstream. Our changes:
+
+- The title, header and message in `index.html` (wording to be agreed with the Service Owner). A support contact will be added later, taken from the `hmpps-community-payback-support-emails` secret rather than written into this public repo.
+- The image is published to ECR (`hmpps-community-payback-devs/hmpps-community-payback-maintenance`) by `.github/workflows/docker-build.yaml`, which is upstream's `docker-build-ecr-example.yaml` (the DockerHub workflow it replaces only applies to Cloud Platform's own image). It runs when a GitHub release is published, or manually, and tags the image with the git SHA and `latest`. The deployment uses `latest`, so after a new image is pushed run `kubectl -n hmpps-community-payback-<env> rollout restart deployment/maintenance-page`. The ECR repository and the `ECR_ROLE_TO_ASSUME` / `ECR_REGION` / `ECR_REPOSITORY` GitHub settings come from the `ecr.tf` module in `cloud-platform-environments` (`hmpps-community-payback-dev` namespace).
+- `kubectl_deploy/maintenance-deploy.yaml` uses that image and sets the security context that the `restricted` pod security standard in our namespaces requires.
+
+Deploy into a namespace (both UIs share `hmpps-community-payback-<env>`):
+
+```bash
+kubectl -n hmpps-community-payback-<env> apply -f kubectl_deploy/
+kubectl -n hmpps-community-payback-<env> rollout status deployment/maintenance-page
+```
+
+Switch a UI on and off by editing its ingress (`hmpps-community-payback-ui-v1-2` or `hmpps-community-payback-supervisors-ui-v1-2`) and setting each `backend.service.name` to `maintenance-page-svc`, or back to the app's service. Both use port 80. Note that the next Helm deploy of the UI puts the ingress back to the app.
+
+
 ## Overview
 This directory contains the manifest files needed to deploy a standard maintenance page into your namespace.
 
