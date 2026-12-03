@@ -23,6 +23,19 @@ spec:
         image:  754256621582.dkr.ecr.eu-west-2.amazonaws.com/hmpps-community-payback-devs/hmpps-community-payback-maintenance:latest
         ports:
         - containerPort: 8080
+        env:
+        # When the service is back. Leave RETURN_DATE empty to show "Try again later."
+        # Change without editing this file: kubectl set env deployment/maintenance-page RETURN_DATE=2026-12-07 RETURN_TIME=9am
+        - name: RETURN_DATE # YYYY-MM-DD
+          value: ""
+        - name: RETURN_TIME # e.g. 9am
+          value: ""
+        - name: SUPPORT_EMAIL
+          valueFrom:
+            secretKeyRef:
+              name: hmpps-community-payback-support-emails
+              key: SUPPORT_EMAIL_ADDRESS
+              optional: true
         resources:
           requests:
             cpu: 10m
