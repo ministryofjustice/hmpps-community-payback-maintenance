@@ -2,9 +2,8 @@
 
 Use this runbook to deploy the Community Payback maintenance page, and to show it to users instead of a UI. Use it for planned downtime, for an incident, or when taking the service offline in containment.
 
-- Planned downtime must be outside 9am to 5pm, Monday to Friday (see the SLO).
-- Maintenance time counts towards uptime (see the SLO).
-- Related: _[SLO]_ · _[Incident process]_ · _[CP Runbook – Take the service offline and bring it back]_
+> [!IMPORTANT]
+> Planned downtime must be outside 9am to 5pm, Monday to Friday, as the SLO requires.
 
 ## Quick reference
 
