@@ -4,9 +4,13 @@
 
 A fork of [cloud-platform-maintenance-page](https://github.com/ministryofjustice/cloud-platform-maintenance-page) for the Community Payback UIs. It is kept close to upstream. Our changes:
 
-- The title, header and message in `index.html` (wording to be agreed with the Service Owner). A support contact will be added later, taken from the `hmpps-community-payback-support-emails` secret rather than written into this public repo.
+- The title, header and message in `index.html`. `index.html` is a template: at startup `render-page.sh` fills in the return time and support contact from environment variables, then starts nginx as normal:
+  - `RETURN_DATE` (`YYYY-MM-DD`) and `RETURN_TIME` (e.g. `9am`) show "You can use it from 9am on Monday 7 December 2026." The day of the week is worked out from the date. With no `RETURN_DATE`, or an invalid one, the page says "Try again later."
+  - `SUPPORT_EMAIL` comes from the `hmpps-community-payback-support-emails` secret, so it is not written into this public repo. If it is missing, the help line is left out.
+
+  Set the return time with `kubectl -n hmpps-community-payback-<env> set env deployment/maintenance-page RETURN_DATE=2026-12-07 RETURN_TIME=9am`, which restarts the pod with the new message. Clear it with `RETURN_DATE- RETURN_TIME-`.
 - The image is published to ECR (`hmpps-community-payback-devs/hmpps-community-payback-maintenance`) by `.github/workflows/docker-build.yaml`, which is upstream's `docker-build-ecr-example.yaml` (the DockerHub workflow it replaces only applies to Cloud Platform's own image). It runs when a GitHub release is published, or manually, and tags the image with the git SHA and `latest`. The deployment uses `latest`, so after a new image is pushed run `kubectl -n hmpps-community-payback-<env> rollout restart deployment/maintenance-page`. The ECR repository and the `ECR_ROLE_TO_ASSUME` / `ECR_REGION` / `ECR_REPOSITORY` GitHub settings come from the `ecr.tf` module in `cloud-platform-environments` (`hmpps-community-payback-dev` namespace).
-- `kubectl_deploy/maintenance-deploy.yaml` uses that image and sets the security context that the `restricted` pod security standard in our namespaces requires.
+- `kubectl_deploy/maintenance-deploy.yaml` uses that image, sets the environment variables above and sets the security context that the `restricted` pod security standard in our namespaces requires.
 
 Deploy into a namespace (both UIs share `hmpps-community-payback-<env>`):
 
