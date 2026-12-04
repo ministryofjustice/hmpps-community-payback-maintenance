@@ -36,7 +36,7 @@ fi
 
 SUPPORT_MESSAGE=""
 if [ -n "${SUPPORT_EMAIL:-}" ]; then
-  SUPPORT_MESSAGE="<p>If you need help, contact the support team at <a href=\"mailto:${SUPPORT_EMAIL}\">${SUPPORT_EMAIL}</a>.</p>"
+  SUPPORT_MESSAGE="<p class=\"govuk-body\">If you need help, contact the support team at <a class=\"govuk-link govuk-!-text-break-word\" href=\"mailto:${SUPPORT_EMAIL}\">${SUPPORT_EMAIL}</a>.</p>"
 fi
 
 export RETURN_MESSAGE SUPPORT_MESSAGE
