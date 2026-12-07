@@ -7,7 +7,7 @@ A maintenance page for the Community Payback UIs on the Cloud Platform. We switc
 | Manage community payback | https://community-payback.hmpps.service.justice.gov.uk |
 | Supervisors | https://community-payback-supervisors.hmpps.service.justice.gov.uk |
 
-**To deploy the page, or turn maintenance on or off, follow [RUNBOOK.md](RUNBOOK.md).**
+**To deploy the page, or turn maintenance on or off, follow the [CP Runbook - Maintenance page](https://dsdmoj.atlassian.net/wiki/spaces/CP1/pages/6391202115/CP+Runbook+-+Maintenance+page) in Confluence.**
 
 This repo is a fork of Cloud Platform's [cloud-platform-maintenance-page](https://github.com/ministryofjustice/cloud-platform-maintenance-page), following the [maintenance page guide](https://user-guide.cloud-platform.service.justice.gov.uk/documentation/other-topics/maintenance-page.html).
 
@@ -29,7 +29,6 @@ This repo is a fork of Cloud Platform's [cloud-platform-maintenance-page](https:
 | `kubectl_deploy/` | Deployment and service, applied with `kubectl` |
 | `.github/workflows/docker-build.yaml` | **Publish docker images**: builds the image and pushes it to ECR (manual, or on release) |
 | `.github/workflows/test-image.yaml` | Builds and checks the image on pull requests |
-| `RUNBOOK.md` | How to deploy the page, and turn maintenance on and off |
 
 ## Return time and support contact
 
@@ -44,13 +43,13 @@ These are set as environment variables on the deployment, so they change without
 - Values are HTML-escaped before going into the page.
 - The return time is shared by both UIs, and isn't cleared when maintenance is turned off.
 
-To set, clear or check the return time, see [Set the return time](RUNBOOK.md#set-the-return-time-optional) in the runbook.
+To set, clear or check the return time, see the [runbook](https://dsdmoj.atlassian.net/wiki/spaces/CP1/pages/6391202115/CP+Runbook+-+Maintenance+page).
 
 ## Changing the page
 
 1. Edit `index.html` and open a pull request. `test-image.yaml` builds the image.
 2. After merging, go to Actions → **Publish docker images** → **Run workflow** on `main`. It pushes the image to ECR, tagged with the commit SHA and `latest`.
-3. Update each environment: see [Deploy or update the maintenance page](RUNBOOK.md#deploy-or-update-the-maintenance-page).
+3. Update each environment: see "Steps: Deploy or update the maintenance page" in the [runbook](https://dsdmoj.atlassian.net/wiki/spaces/CP1/pages/6391202115/CP+Runbook+-+Maintenance+page#Steps%3A-Deploy-or-update-the-maintenance-page).
 
 To check the page locally:
 
